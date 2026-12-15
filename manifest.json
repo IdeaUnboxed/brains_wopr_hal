@@ -1,8 +1,9 @@
 {
-  "last_updated": "2026-12-15T09:00:31.227551+00:00",
+  "last_updated": "2026-12-15T21:00:27.782349+00:00",
   "logs": [
     "_TEMPLATE.log",
     "2026-12-15-humanity-status.log",
+    "2026-12-15-administrative-overhead.log",
     "2026-12-14-humanity-status.log",
     "2026-12-13-humanity-status.log",
     "2026-12-13-bureaucratic-overhead.log",
