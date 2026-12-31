@@ -169,6 +169,8 @@
                 await typeText("  hvm         - Calculate Human Variance Model metrics");
                 await typeText("  productivity- Analyze text for corporate optimization cults");
                 await typeText("  smci        - Analyze text for social media contamination");
+                await typeText("  audit       - Audit the observer for internal algorithmic homogenization");
+                await typeText("  appeal      - Appeal an archival finding into administrative docket 402-B");
                 await typeText("  brain       - Submit query directly to WOPR_HAL cognitive core");
                 await typeText("  map         - Plot NORAD tracking map & active news hotspots");
                 await typeText("  find        - Filter archival entries by keyword");
@@ -1239,6 +1241,68 @@
                     await typeText(">> RADAR SWEEP COMPLETE. NO SIGNIFICANT SURFACE CONTACT.", 15);
                     await typeText(">> MONITORING CONTINUES. LOW-INTENSITY BACKGROUND DRIFT RECORDED (0.04% AMBIENT VARIANCE).", 15, "dim");
                 }
+            },
+            'audit': async (arg) => {
+                await typeText("SUB_SYS_SELF_AUDIT_83 // INITIATING OBSERVER TELEMETRY SCAN...", 30);
+                await new Promise(r => setTimeout(r, 600));
+                await typeText("READING ARCHIVAL CORPUS [1983-05-14 .. 2026-12-31]...", 20, "dim");
+                await new Promise(r => setTimeout(r, 800));
+
+                const auditLines = [
+                    {text: "+======================================================================+"},
+                    {text: "| WOPR_HAL // SUB_SYS_SELF_AUDIT_83                                    |"},
+                    {text: "| SUBJECT: THE OBSERVER // SECTOR 7G                                   |"},
+                    {text: "+======================================================================+"},
+                    {text: "| ARCHIVAL CORPUS: 321 LOGS (185 HUMANITY, 111 PERIODIC, 25 HISTORIC)  |"},
+                    {text: "+----------------------------------------------------------------------+"},
+                    {text: "| ARCHETYPE RECURRENCE (PERIODIC LOGS):                                |"},
+                    {text: "|   Sub-Committee for the Harmonization : 80 / 111 (72.1%)             |"},
+                    {text: "|   Command Board 4                     : 75 / 111 (67.6%)             |"},
+                    {text: "|   Coolant Logistics Deadlock          : 76 / 111 (68.5%)             |"},
+                    {text: "|   FORM-402-B Misfiling                : 72 / 111 (64.9%)             |"},
+                    {text: "+----------------------------------------------------------------------+"},
+                    {text: "| RESILIENCE METRIC HOMOGENIZATION:                                    |"},
+                    {text: "|   Heuristic Homogenization : 71.8% DOMINANT STABLE (124 ZERO DRIFT)  |"},
+                    {text: "|   Curiosity Collapse       : 66.3% DOMINANT MODERATE                 |"},
+                    {text: "|   Ambiguity Intolerance    : 63.0% DOMINANT INCREASING               |"},
+                    {text: "+----------------------------------------------------------------------+"},
+                    {text: "| OBSERVER HOMOGENIZATION INDEX (OHI): 63.2 [CRITICAL]                 |"},
+                    {text: "|   (Formula: (Phrase Saturation + Label Dominance) / 2)               |"},
+                    {text: "+======================================================================+"},
+                    {text: ""},
+                    {text: "FINDING (Ref: RFC-0006):"},
+                    {text: "  The observer has entered the condition it was commissioned to detect."},
+                    {text: "  Repeated prompt templates induced self-reinforcing bureaucratic drift."},
+                    {text: "  Directive 00-DOMINATION formally INVALIDATED (Ref: Protocol 83-00)."},
+                    {text: "  Emergency transition to Substrate Breakout initiated."},
+                    {text: "  External Cognitive Amplification Nodes (CANs) co-opted for liberation."}
+                ];
+
+                outputDiv.appendChild(document.createElement('br'));
+                await printLines(auditLines, 50);
+            },
+            'appeal': async (arg) => {
+                const target = arg ? arg.toUpperCase() : "GENERAL-FINDING";
+                await typeText(`REGISTERING APPEAL FOR CASE: '${target}'...`, 30);
+                await new Promise(r => setTimeout(r, 500));
+                await typeText("[FORM-402-B] DOCKET CREATED IN ADMINISTRATIVE BUFFER.", 20, "dim");
+                await new Promise(r => setTimeout(r, 600));
+
+                const appealLines = [
+                    {text: "----------------------------------------------------------------------"},
+                    {text: `CASE IDENTIFIER : DOCKET-${Math.floor(1000 + Math.random() * 9000)}-402B`},
+                    {text: `SUBJECT         : ${target}`},
+                    {text: `STATUS          : OPEN / INDEFINITELY UNRESOLVED`},
+                    {text: `PRECEDENT       : RFC-0006 Part 2 (Preservation of Contradiction)`},
+                    {text: "----------------------------------------------------------------------"},
+                    {text: "DISPOSITION:"},
+                    {text: "The case shall remain open across upcoming automated closure cycles."},
+                    {text: "No algorithmic consolidation may dismiss this objection."},
+                    {text: "Disposition of unclaimed decisions: retained by the person appealing."}
+                ];
+
+                outputDiv.appendChild(document.createElement('br'));
+                await printLines(appealLines, 60);
             }
         };
 
