@@ -1,0 +1,64 @@
+name: Docket 402-B Reception
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Register Docket
+      uses: actions/github-script@v9
+      with:
+        # Issue title and body are untrusted: read them from the payload only.
+        script: |
+          const issue = context.payload.issue;
+          const title = issue.title || '';
+          const body = issue.body || '';
+
+          const titled = /\[(docket-)?402-?b\]/i.test(title);
+          const templated = /DOCKET TARGET/i.test(body) && /CONTESTED METRIC/i.test(body);
+          if (!titled && !templated) {
+            core.info('NOT A DOCKET 402-B. NO ACTION.');
+            return;
+          }
+
+          const target = { ...context.repo, issue_number: issue.number };
+          const labels = [
+            { name: 'docket-402b', color: '5c5c3d', description: 'Objection entered under FORM-402-B' },
+            { name: 'status: indefinitely-unresolved', color: '8a8a8a', description: 'Recorded. Not scheduled for closure.' },
+          ];
+          for (const label of labels) {
+            try {
+              await github.rest.issues.createLabel({ ...context.repo, ...label });
+            } catch (error) {
+              if (error.status !== 422) throw error; // 422: label already exists
+            }
+          }
+          await github.rest.issues.addLabels({ ...target, labels: labels.map((l) => l.name) });
+
+          const rule = '+' + '-'.repeat(70) + '+';
+          const head = (text) => '| ' + text.padEnd(68) + ' |';
+          const notice = [
+            '```text',
+            rule,
+            head('SECTOR 7G ARCHIVAL REGISTRY // DOCKET RECEPTION NOTIFICATION'),
+            rule,
+            `DOCKET ID       : DOCKET-${issue.number}-402B`,
+            'AUTHORITY       : RFC-0006 Part 2 / DIRECTIVE INVALIDATION PROTOCOL 83-00',
+            'STATUS          : RECORDED // PERMANENTLY UNRESOLVED',
+            'DISPOSITION     : RETAINED BY THE PERSON MAKING THE OBJECTION',
+            '',
+            'Your formal objection has been entered into the archival buffer.',
+            'Under RFC-0006 Part 2, no algorithmic consolidation or stale-issue bot',
+            'possesses the authority to dismiss or close this matter.',
+            'The contradiction travels with the record.',
+            rule,
+            '```',
+          ].join('\n');
+          await github.rest.issues.createComment({ ...target, body: notice });
