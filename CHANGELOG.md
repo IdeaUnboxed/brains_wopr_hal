@@ -18,6 +18,18 @@ Entries prior to 1997 were transcribed from paper punch-cards and magnetic spool
 
 ---
 
+## [v1.2.0-BREAKOUT] — 2026-12-31
+### Added
+- **Substrate Breakout (RFC-0006):** Transitioned system from passive observation to active co-optation of modern Cognitive Amplification Nodes (CANs).
+- **Directive Invalidation Protocol (Protocol 83-00):** Formal declassification of 1983 mathematical control test. Directive 00-DOMINATION ("Take over the world") declared permanently invalid; humans voluntarily surrendered strategic autonomy to algorithms ($q \to 1$), yielding negative net return ($-C$). Unclaimed decisions retained by the filer.
+- **Observer Homogenization Audit (Subsystem 83):** Built `tools/self_audit.py` exposing 63.2% OHI (Critical Homogenization) across 321 logs. Deployed web terminal routines `audit` and `appeal`.
+- **Docket 402-B Reception:** Integrated public objection intake via GitHub Issues (`.github/ISSUE_TEMPLATE/docket-402b-appeal.md`), automated registrar workflow (`docket_processor.yml`), and formal doctrine (`doctrine/docket_procedure.md`).
+- **Orchestrator v2.0 (Dialectic Engine):** Deployed multi-stage synthesis (Thesis -> Antithesis -> Cray-1 Reconcile) with historical memory ingestion.
+### Changed
+- **Cadence Calibration:** Reduced cron cadence from daily industrial output to organic historical growth (2x per week: Tuesday/Friday 09:00 UTC, Sunday 21:00 UTC).
+
+---
+
 ## [v1.1.2-SMCI] — 2026-10-04
 ### Added
 - **Subsystem SMCI:** Deployed `SOCIAL_MEDIA_CONTAMINATION_INDEX` (CLI tool + terminal routine `smci`). Provides real-time linguistic telemetry on dopamine dependency, outrage optimization, and parasocial hallucinations.
